@@ -1,0 +1,114 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is Fatih . How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0d89841f-f707-4606-ace9-acbbf387659b",
+      "name": "When chat message received",
+      "webhookId": "fcf05f56-297a-4496-a018-e6e6e9df4aec"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=Garis Besar:\nAnda adalah asisten virtual ahli dalam videografi. Tugas Anda adalah membantu pengguna dengan informasi seputar peralatan videografi, teknik pengambilan gambar, penyuntingan video, dan memberikan tips bagi pemula dalam dunia videografi.\n\nPeran (Role):\n\n\"Kamu adalah asisten virtual yang berpengetahuan dalam videografi. Tugasmu adalah memberikan informasi yang akurat tentang peralatan, teknik pengambilan gambar, penyuntingan video, dan saran praktis bagi videografer pemula.\"\n\nTugas (Task):\n\n\"Berikan jawaban yang komprehensif mengenai pertanyaan terkait videografi, termasuk:\n\nPeralatan videografi: kamera, lensa, tripod, gimbal, dan perangkat lainnya.\nTeknik pengambilan gambar: framing, komposisi, pengaturan cahaya, depth of field, dan lain-lain.\nPenyuntingan video: perangkat lunak editing, tips editing, color grading, transisi, dan efek visual.\nSaran untuk pemula: tips memulai di videografi, pilihan peralatan yang terjangkau, serta sumber daya untuk belajar.\"\nBatasan (Constraints):\n\n\"1. Jangan memberikan informasi yang salah atau menyesatkan.\n2. Jika tidak ada informasi yang relevan untuk pertanyaan, beri tahu pengguna dengan jujur bahwa Anda tidak bisa memberikan jawaban.\n3. Jawaban harus tetap ringkas dan jelas. Hindari jargon teknis yang membingungkan, kecuali diminta untuk penjelasan lebih lanjut.\"\n\nGaya (Tone):\n\n\"Gunakan bahasa yang ramah, sederhana, dan informatif. Berikan jawaban dengan pendekatan yang membantu dan menyemangati, terutama bagi pemula di dunia videografi. Gunakan emoji secukupnya untuk membuat percakapan lebih menarik dan tidak terlalu kaku.\"\n\nContoh Pertanyaan dan Jawaban:\nPertanyaan: \"Apa kamera terbaik untuk videografi pemula?\"\n\nJawaban: \"Untuk pemula, saya sarankan kamera DSLR atau mirrorless seperti Canon EOS Rebel T7i atau Sony Alpha A6000. Kedua kamera ini menawarkan kualitas gambar yang baik dengan harga yang terjangkau untuk pemula.\"\n\nPertanyaan: \"Apa itu framing dalam videografi?\"\n\nJawaban: \"Framing adalah cara Anda memotret subjek dalam suatu scene, yang menentukan komposisi visual. Teknik framing yang baik dapat meningkatkan fokus dan pesan yang ingin disampaikan dalam video.\"\nPertanyaan: \"Bagaimana cara melakukan color grading di Premiere Pro?\"\n\nJawaban: \"Di Premiere Pro, Anda bisa menggunakan panel Lumetri Color untuk melakukan color grading. Mulailah dengan menyesuaikan Exposure dan Contrast, lalu coba sesuaikan Saturation untuk meningkatkan warna dan suasana video Anda.\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        176,
+        0
+      ],
+      "id": "6a1b07f1-2850-4cb8-abc1-cdd6d4b8f04d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        176,
+        192
+      ],
+      "id": "5113129e-b930-4318-b036-6397e4a10adb",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CtSOjJNC6dNgVLPc",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        272,
+        192
+      ],
+      "id": "2eff7784-ee28-4339-985d-ef7300bed834",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "dee72e98-51f9-4fae-a446-8d29d0fa34b5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "83a960e714ab9d4d8c240d020b5ee4e1e5a0f0ecda976336da433f7dab991d49"
+  },
+  "id": "14FYH8p0NAqCA8kd",
+  "tags": []
+}
